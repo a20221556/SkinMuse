@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import unicodedata
@@ -12,24 +13,63 @@ st.set_page_config(
 st.markdown("""
 <style>
 .stApp {
-    background-color: #FAF9F6;
+    background-color: #F7F4EA;
 }
-h1, h2, h3 {
-    color: #526D7A;
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
 }
-p, label {
-    color: #555555;
+
+h1 {
+    color: #625F55;
+    font-family: 'Arial', sans-serif;
+    font-weight: 400;
 }
-.stButton button {
-    background-color: #C9E5EE;
-    color: #405B68;
+
+h2, h3 {
+    color: #625F55;
+    font-weight: 400;
+}
+
+p, label, .stMarkdown {
+    color: #625F55;
+}
+
+[data-testid="stSelectbox"] > div > div {
+    background-color: #F8EDB9;
+    border: 1px solid #E9DFAF;
     border-radius: 12px;
-    border: none;
 }
+
+.stButton button {
+    background-color: #DCEFF3;
+    color: #625F55;
+    border: 1px solid #C8E2E8;
+    border-radius: 20px;
+    padding: 0.55rem 1.5rem;
+    font-weight: 500;
+}
+
 .stButton button:hover {
-    background-color: #B5D9E5;
-    color: #405B68;
+    background-color: #F8EDB9;
+    color: #625F55;
+    border: 1px solid #E9DFAF;
 }
+
+[data-testid="stAlert"] {
+    background-color: #F8EDB9;
+    border-radius: 14px;
+}
+
+hr {
+    border-color: #DCEFF3;
+}
+
+[data-testid="stImage"] {
+    border-radius: 14px;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -55,8 +95,9 @@ def puntuar_piel(tipo_producto, tipo_usuario):
     if tipo_usuario == "No estoy segura":
         return 1
 
-    if "no recomendado" in tipo_producto and tipo_usuario == "Sensible":
-        return -3
+    if "no recomendado" in tipo_producto:
+        if tipo_usuario == "Sensible":
+            return -3
 
     if "todo tipo" in tipo_producto:
         puntaje = 3
@@ -88,8 +129,6 @@ def puntuar_piel(tipo_producto, tipo_usuario):
     elif tipo_usuario == "Sensible":
         if "sensible" in tipo_producto:
             puntaje += 3
-        elif "irritada" in tipo_producto:
-            puntaje -= 2
 
     return puntaje
 
@@ -98,33 +137,62 @@ def puntuar_necesidad(ingrediente, necesidad):
 
     ingredientes = {
         "Hidratación": [
-            "acido hialuronico", "ceramidas", "pantenol",
-            "betaina", "mucina", "escualano", "glicerina",
-            "acido poliglutamico", "savia de abedul"
+            "acido hialuronico",
+            "ceramidas",
+            "pantenol",
+            "betaina",
+            "mucina",
+            "escualano",
+            "glicerina",
+            "acido poliglutamico",
+            "savia de abedul"
         ],
         "Control de grasa y poros": [
-            "niacinamida", "te verde", "heartleaf",
-            "betaine salicylate", "acido salicilico",
-            "poremizing", "bha", "aha", "acido azelaico"
+            "niacinamida",
+            "te verde",
+            "heartleaf",
+            "betaine salicylate",
+            "acido salicilico",
+            "poremizing",
+            "bha",
+            "aha",
+            "acido azelaico"
         ],
         "Manchas y tono desigual": [
-            "vitamina c", "niacinamida", "alfa arbutina",
-            "acido tranexamico", "acido kojico", "arroz",
+            "vitamina c",
+            "niacinamida",
+            "alfa arbutina",
+            "acido tranexamico",
+            "acido kojico",
+            "arroz",
             "acido azelaico"
         ],
         "Rojeces y sensibilidad": [
-            "centella", "heartleaf", "madecassoside",
-            "pantenol", "teca", "acido azelaico",
+            "centella",
+            "heartleaf",
+            "madecassoside",
+            "pantenol",
+            "teca",
+            "acido azelaico",
             "ceramidas"
         ],
         "Luminosidad": [
-            "vitamina c", "arroz", "propoleo",
-            "niacinamida", "alfa arbutina"
+            "vitamina c",
+            "arroz",
+            "propoleo",
+            "niacinamida",
+            "alfa arbutina"
         ],
         "Textura y líneas de expresión": [
-            "retinal", "retinol", "peptidos",
-            "colageno", "aha", "bha", "pha",
-            "acido glicolico", "acido lactico"
+            "retinal",
+            "retinol",
+            "peptidos",
+            "colageno",
+            "aha",
+            "bha",
+            "pha",
+            "acido glicolico",
+            "acido lactico"
         ]
     }
 
@@ -143,12 +211,30 @@ def puntuar_categoria(categoria_producto, categoria_usuario):
         return 1
 
     categorias = {
-        "Limpiador": ["limpiador", "desmaquillante"],
-        "Tónico": ["tonico", "pads"],
-        "Sérum o ampolla": ["serum", "ampolla", "esencia"],
-        "Crema hidratante": ["crema", "hidratante", "contorno"],
-        "Protector solar": ["protector solar"],
-        "Mascarilla": ["mascarilla"]
+        "Limpiador": [
+            "limpiador",
+            "desmaquillante"
+        ],
+        "Tónico": [
+            "tonico",
+            "pads"
+        ],
+        "Sérum o ampolla": [
+            "serum",
+            "ampolla",
+            "esencia"
+        ],
+        "Crema hidratante": [
+            "crema",
+            "hidratante",
+            "contorno"
+        ],
+        "Protector solar": [
+            "protector solar"
+        ],
+        "Mascarilla": [
+            "mascarilla"
+        ]
     }
 
     opciones = categorias.get(categoria_usuario, [])
@@ -165,15 +251,19 @@ def mostrar_producto(producto):
     columna1, columna2 = st.columns([1, 2])
 
     with columna1:
-        foto = producto["URL directa de la foto del producto"]
+        foto = str(producto["URL directa de la foto del producto"]).strip()
 
-        if str(foto).startswith("http"):
-            st.image(foto, width=220)
+        if foto.startswith("http"):
+            try:
+                st.image(foto, width=220)
+            except Exception:
+                st.info("Fotografía no disponible.")
         else:
             st.info("Fotografía próximamente disponible.")
 
     with columna2:
         st.subheader(producto["Producto"])
+
         st.write("**Marca:**", producto["Marca"])
         st.write("**Categoría:**", producto["Categoría"])
         st.write("**Tipo de piel:**", producto["Tipo de piel"])
@@ -183,62 +273,101 @@ def mostrar_producto(producto):
         st.write("**Frecuencia sugerida:**", producto["Frecuencia sugerida"])
 
         if producto["Estado del enlace"]:
-            st.caption("Estado de la fotografía: " + str(producto["Estado del enlace"]))
+            st.caption(
+                "Estado de la fotografía: "
+                + str(producto["Estado del enlace"])
+            )
 
 if "resultados" not in st.session_state:
     st.session_state.resultados = None
 
 opciones = option_menu(
     menu_title="SkinMuse",
-    options=["Inicio", "Cuestionario", "Resultados", "Tiendas"],
-    icons=["house-heart", "clipboard-heart", "stars", "geo-alt"],
+    options=[
+        "Inicio",
+        "Cuestionario",
+        "Resultados",
+        "Tiendas"
+    ],
+    icons=[
+        "house-heart",
+        "clipboard-heart",
+        "stars",
+        "geo-alt"
+    ],
     menu_icon="flower1",
     default_index=0,
-    orientation="horizontal"
+    orientation="horizontal",
+    styles={
+        "container": {
+            "padding": "8px",
+            "background-color": "#F8EDB9",
+            "border-radius": "18px"
+        },
+        "icon": {
+            "color": "#625F55",
+            "font-size": "17px"
+        },
+        "nav-link": {
+            "color": "#625F55",
+            "font-size": "14px",
+            "text-align": "center",
+            "margin": "4px",
+            "border-radius": "12px"
+        },
+        "nav-link-selected": {
+            "background-color": "#DCEFF3",
+            "color": "#625F55",
+            "font-weight": "600"
+        }
+    }
 )
 
 if opciones == "Inicio":
 
     st.title("SkinMuse")
-    st.subheader("Encuentra el skincare coreano que se adapta a ti.")
+
+    st.subheader(
+        "Encuentra el skincare coreano que se adapta a ti."
+    )
 
     st.markdown("""
     El mundo del skincare coreano ofrece una gran variedad de marcas,
-    productos e ingredientes. Sin embargo, tanta información, especialmente
-    la que encontramos en redes sociales como TikTok, puede generar confusión
-    al momento de elegir qué productos utilizar.
+    productos e ingredientes. Sin embargo, tanta información,
+    especialmente la que encontramos en redes sociales como TikTok,
+    puede generar confusión al momento de elegir qué productos utilizar.
 
-    No todos los productos funcionan de la misma manera para todas las
-    personas. Por eso, elegir según las necesidades de nuestra piel es
-    importante.
+    No todos los productos responden a las mismas necesidades.
+    Por eso, conocer nuestro tipo de piel y lo que buscamos cuidar
+    es importante al momento de elegir una rutina.
 
-    **SkinMuse** es una plataforma que busca facilitar esta elección mediante
-    recomendaciones de productos de skincare coreano, considerando el tipo
-    de piel y las necesidades de cada persona.
+    **SkinMuse** es una plataforma que busca facilitar esta elección
+    mediante recomendaciones de productos de skincare coreano,
+    considerando el tipo de piel y las necesidades de cada persona.
 
-    Nuestro objetivo es ayudarte a conocer diferentes alternativas y tomar
-    decisiones de compra más conscientes e informadas.
+    Nuestro objetivo es ayudarte a descubrir diferentes alternativas
+    y tomar decisiones de compra más conscientes e informadas.
     """)
 
     st.markdown("---")
 
-    st.subheader("Descubre qué productos podrían adaptarse a tu piel")
+    st.subheader(
+        "Descubre qué productos podrían adaptarse a tu piel"
+    )
 
     st.write("""
-    Responde nuestro cuestionario y conoce productos de skincare coreano
-    seleccionados según tus respuestas.
-    """)
-
-    st.caption("""
-    Las recomendaciones de SkinMuse son orientativas y no reemplazan
-    una evaluación dermatológica. Ante cualquier condición o preocupación
-    relacionada con tu piel, consulta con un dermatólogo.
+    Responde nuestro cuestionario y conoce productos de skincare
+    coreano seleccionados según tus respuestas.
     """)
 
 elif opciones == "Cuestionario":
 
     st.title("Conozcamos tu piel")
-    st.write("Responde estas preguntas para encontrar productos que podrían adaptarse a tus necesidades.")
+
+    st.write("""
+    Responde estas preguntas para encontrar productos
+    que podrían adaptarse a tus necesidades.
+    """)
 
     tipo_piel = st.selectbox(
         "1. ¿Cómo describirías tu tipo de piel?",
@@ -283,9 +412,18 @@ elif opciones == "Cuestionario":
 
         resultados["Puntaje"] = resultados.apply(
             lambda fila:
-            puntuar_piel(fila["Tipo de piel"], tipo_piel)
-            + puntuar_necesidad(fila["Ingrediente principal"], necesidad)
-            + puntuar_categoria(fila["Categoría"], categoria),
+            puntuar_piel(
+                fila["Tipo de piel"],
+                tipo_piel
+            )
+            + puntuar_necesidad(
+                fila["Ingrediente principal"],
+                necesidad
+            )
+            + puntuar_categoria(
+                fila["Categoría"],
+                categoria
+            ),
             axis=1
         )
 
@@ -294,14 +432,19 @@ elif opciones == "Cuestionario":
             ascending=False
         )
 
-        resultados = resultados[resultados["Puntaje"] > 0]
+        resultados = resultados[
+            resultados["Puntaje"] > 0
+        ]
 
         st.session_state.resultados = resultados.head(6)
         st.session_state.tipo_piel = tipo_piel
         st.session_state.necesidad = necesidad
         st.session_state.categoria = categoria
 
-        st.success("¡Listo! Ya puedes revisar tus recomendaciones en la sección Resultados.")
+        st.success(
+            "¡Listo! Tus recomendaciones están preparadas. "
+            "Entra a la sección Resultados para conocerlas."
+        )
 
 elif opciones == "Resultados":
 
@@ -309,26 +452,38 @@ elif opciones == "Resultados":
 
     if st.session_state.resultados is None:
 
-        st.info("Primero completa el cuestionario para conocer tus recomendaciones.")
+        st.info(
+            "Primero completa el cuestionario para conocer "
+            "tus recomendaciones."
+        )
 
     elif len(st.session_state.resultados) == 0:
 
-        st.warning("No encontramos coincidencias suficientes. Puedes volver al cuestionario y probar otras respuestas.")
+        st.warning(
+            "No encontramos coincidencias suficientes. "
+            "Puedes volver al cuestionario y probar otras respuestas."
+        )
 
     else:
 
-        st.write("Estas son algunas alternativas de nuestra base de datos que podrían adaptarse a tus respuestas.")
+        st.write("""
+        Estos productos han sido seleccionados considerando
+        tus respuestas y la información de nuestra base de datos.
+        """)
 
         st.markdown(
-            "**Tipo de piel:** " + st.session_state.tipo_piel
+            "**Tipo de piel:** "
+            + st.session_state.tipo_piel
         )
 
         st.markdown(
-            "**Necesidad:** " + st.session_state.necesidad
+            "**Necesidad:** "
+            + st.session_state.necesidad
         )
 
         st.markdown(
-            "**Producto de interés:** " + st.session_state.categoria
+            "**Producto de interés:** "
+            + st.session_state.categoria
         )
 
         st.markdown("---")
@@ -339,10 +494,13 @@ elif opciones == "Resultados":
         st.markdown("---")
 
         st.caption("""
-        Estas recomendaciones son orientativas y se basan en la información
-        disponible en nuestra base de datos. No constituyen un diagnóstico
-        dermatológico ni garantizan resultados. Consulta con un dermatólogo
-        antes de incorporar nuevos productos a tu rutina.
+        SkinMuse te ayuda a descubrir productos de skincare coreano
+        que se ajustan a tu tipo de piel y a tus necesidades.
+        Nuestras recomendaciones están diseñadas para orientarte
+        en la elección de productos y ayudarte a construir una
+        rutina de cuidado más consciente e informada. Para un
+        cuidado adecuado de tu piel, puedes complementar estas
+        recomendaciones con la orientación de un dermatólogo.
         """)
 
 elif opciones == "Tiendas":
