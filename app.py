@@ -1,129 +1,97 @@
-                categoria
-            ),
-            axis=1
-        )
+import streamlit as st
+import pandas as pd
+import unicodedata
+from streamlit_option_menu import option_menu
 
-        resultados = resultados.sort_values(
-            by="Puntaje",
-            ascending=False
-        )
+st.set_page_config(
+    page_title="SkinMuse",
+    page_icon="✳",
+    layout="wide"
+)
 
-        resultados = resultados[
-            resultados["Puntaje"] > 0
-        ]
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
 
-        st.session_state.resultados = resultados.head(6)
-        st.session_state.tipo_piel = tipo_piel
-        st.session_state.necesidad = necesidad
-        st.session_state.categoria = categoria
+:root {
+    --hueso: #FAF9F5;
+    --amarillo: #F8EDB9;
+    --celeste: #DCEAF0;
+    --texto: #49443E;
+    --texto-suave: #77716A;
+    --blanco: #FFFFFF;
+    --linea: #EAE8E2;
+}
 
-        st.success(
-            "Tus recomendaciones están listas. "
-            "Ahora puedes revisarlas en la sección Resultados."
-        )
+.stApp,
+[data-testid="stAppViewContainer"],
+[data-testid="stHeader"] {
+    background-color: #FAF9F5;
+}
 
-elif opciones == "Resultados":
+.block-container {
+    max-width: 1250px;
+    padding-top: 1.5rem;
+    padding-bottom: 4rem;
+}
 
-    st.markdown(
-        '<div class="skin-label">SELECTED FOR YOUR SKIN</div>',
-        unsafe_allow_html=True
-    )
+h1, h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    color: #49443E !important;
+    font-weight: 400 !important;
+}
 
-    st.title("Tus recomendaciones.")
+h1 {
+    font-size: 3rem !important;
+}
 
-    if st.session_state.resultados is None:
+h2 {
+    font-size: 2.3rem !important;
+}
 
-        st.markdown("""
-        <div class="skin-intro">
-        Primero completa el cuestionario para descubrir
-        los productos que podrían adaptarse a tus necesidades.
-        </div>
-        """, unsafe_allow_html=True)
+h3 {
+    font-size: 1.8rem !important;
+}
 
-    elif len(st.session_state.resultados) == 0:
+p, label, li, .stMarkdown {
+    font-family: 'DM Sans', sans-serif;
+    color: #49443E !important;
+    line-height: 1.7;
+}
 
-        st.info(
-            "No encontramos coincidencias suficientes. "
-            "Puedes volver al cuestionario y probar otras respuestas."
-        )
+.skin-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid #EAE8E2;
+    padding: 12px 25px;
+    margin-bottom: 15px;
+}
 
-    else:
+.skin-logo {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 56px;
+    color: #83A9C1;
+    font-weight: 400;
+    letter-spacing: -1px;
+}
 
-        st.markdown("""
-        <div class="skin-intro">
-        Estos productos han sido seleccionados considerando
-        tus respuestas y la información de nuestra base de datos.
-        </div>
-        """, unsafe_allow_html=True)
+.skin-tagline {
+    font-family: 'DM Sans', sans-serif;
+    color: #77716A;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
 
-        st.markdown("---")
+.skin-label {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #83A9C1;
+    margin-bottom: 12px;
+}
 
-        piel_col, necesidad_col, categoria_col = st.columns(3)
-
-        with piel_col:
-            st.markdown(
-                '<div style="background:#DCEAF0;padding:12px;text-align:center;">'
-                '<span class="skin-info"><strong>Tipo de piel</strong><br>'
-                + str(st.session_state.tipo_piel)
-                + '</span></div>',
-                unsafe_allow_html=True
-            )
-
-        with necesidad_col:
-            st.markdown(
-                '<div style="background:#F8EDB9;padding:12px;text-align:center;">'
-                '<span class="skin-info"><strong>Necesidad</strong><br>'
-                + str(st.session_state.necesidad)
-                + '</span></div>',
-                unsafe_allow_html=True
-            )
-
-        with categoria_col:
-            st.markdown(
-                '<div style="background:#DCEAF0;padding:12px;text-align:center;">'
-                '<span class="skin-info"><strong>Producto de interés</strong><br>'
-                + str(st.session_state.categoria)
-                + '</span></div>',
-                unsafe_allow_html=True
-            )
-
-        st.markdown("---")
-
-        for indice, producto in st.session_state.resultados.iterrows():
-            mostrar_producto(producto)
-            st.markdown("<br>", unsafe_allow_html=True)
-
-        st.markdown("---")
-
-        st.markdown("""
-        <div class="skin-note">
-        SkinMuse te ayuda a descubrir productos de skincare coreano
-        que se ajustan a tu tipo de piel y a tus necesidades.
-        Nuestras recomendaciones están diseñadas para orientarte
-        en la elección de productos y ayudarte a construir una
-        rutina de cuidado más consciente e informada. Para un
-        cuidado adecuado de tu piel, puedes complementar estas
-        recomendaciones con la orientación de un dermatólogo.
-        </div>
-        """, unsafe_allow_html=True)
-
-elif opciones == "Tiendas":
-
-    st.markdown(
-        '<div class="skin-label">FIND YOUR K-BEAUTY STORE</div>',
-        unsafe_allow_html=True
-    )
-
-    st.title("Encuentra dónde comprar.")
-
-    st.markdown("""
-    <div class="skin-intro">
-    ¿No sabes dónde comprar tus productos de skincare coreano?
-    ¡No te preocupes! Aquí encontrarás un mapa con tiendas
-    disponibles en Lima para que puedas ubicar dónde conseguirlos
-    fácilmente.
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.markdown("---")
+.skin-intro {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 21px;
+    color: #77716A;
+    font-style: italic;
 
