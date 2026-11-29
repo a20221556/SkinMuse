@@ -1,4 +1,3 @@
-
 import streamlit as st
 from streamlit_option_menu import option_menu
 import streamlit.components.v1 as components
@@ -6,110 +5,88 @@ import pandas as pd
 
 st.set_page_config(
     page_title="SkinMuse",
-    page_icon="♡",
+    page_icon="🫧",
     layout="wide"
+)
+
+productos = pd.read_excel(
+    "SKINMUSE - BASE DE DATOS PRODUCTOS.xlsx",
+    sheet_name="Base de datos"
 )
 
 st.markdown("""
 <style>
 .stApp {
-    background-color: #FBFAF7;
-    color: #51483F;
+    background-color: #FFFDFB;
 }
-
 h1, h2, h3 {
-    color: #51483F;
+    color: #7899AD;
 }
-
-.titulo {
-    font-family: Georgia, serif;
-    font-size: 55px;
-    text-align: center;
-    color: #51483F;
+p {
+    color: #555555;
 }
-
-.subtitulo {
-    text-align: center;
-    letter-spacing: 3px;
-    color: #8B8177;
-}
-
-.stButton > button {
-    background-color: #DCEAE8;
-    color: #51483F;
+.stButton button {
+    background-color: #DCECF3;
+    color: #496B7D;
     border-radius: 20px;
     border: none;
 }
 </style>
 """, unsafe_allow_html=True)
 
-productos = pd.read_excel(
-    "SkinMuse_base_actualizada_Medicube_y_fotos.xlsx",
-    sheet_name="Base de datos"
-)
-
-st.markdown(
-    '<p class="titulo">SkinMuse</p>',
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    '<p class="subtitulo">DISCOVER YOUR SKIN</p>',
-    unsafe_allow_html=True
-)
-
 opciones = option_menu(
-    menu_title=None,
+    menu_title="SkinMuse",
     options=["Inicio", "Cuestionario", "Productos", "Tiendas"],
-    icons=["house-heart", "clipboard-heart", "stars", "shop"],
-    menu_icon="cast",
+    icons=["house-heart", "clipboard-heart", "bag-heart", "geo-alt"],
+    menu_icon="stars",
     default_index=0,
     orientation="horizontal"
 )
 
 if opciones == "Inicio":
 
-    st.title("Discover your skin")
+    st.title("SkinMuse")
+    st.subheader("Your skin, your muse.")
 
     st.write("""
-    Bienvenida a SkinMuse, una plataforma creada para
-    ayudarte a descubrir productos de skincare coreano
-    según las características y necesidades de tu piel.
+    Bienvenida a SkinMuse, tu espacio para descubrir el mundo del skincare coreano.
+
+    Sabemos que cada piel es diferente. Por eso, queremos ayudarte a encontrar
+    productos que se adapten a tu tipo de piel y a tus necesidades.
+
+    A través de un breve cuestionario, podrás recibir recomendaciones de productos
+    disponibles en nuestra base de datos y explorar diferentes opciones de skincare.
     """)
 
-    col1, col2 = st.columns(2)
+    st.image(
+        "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b",
+        use_container_width=True
+    )
 
-    with col1:
-        st.subheader("Conoce tu piel")
-        st.write("""
-        Responde un breve cuestionario para identificar
-        tu tipo de piel y tus principales necesidades.
-        """)
+    st.markdown("### Descubre lo que tu piel necesita")
+    st.write("""
+    Responde nuestro cuestionario, conoce productos de skincare coreano
+    y encuentra opciones para complementar tu rutina.
+    """)
 
-    with col2:
-        st.subheader("Descubre tu rutina")
-        st.write("""
-        Encuentra recomendaciones a partir de nuestra
-        base de datos de productos de skincare coreano.
-        """)
+    if st.button("Comenzar cuestionario"):
+        st.session_state["ir_cuestionario"] = True
+        st.rerun()
 
 elif opciones == "Cuestionario":
 
-    st.title("Conozcamos tu piel")
-
-    st.write("""
-    Responde las siguientes preguntas para encontrar
-    productos relacionados con tus necesidades.
-    """)
+    st.title("Descubre tu piel")
+    st.write("Responde las siguientes preguntas para conocer qué productos podrían adaptarse a tus necesidades.")
 
     tipo_piel = st.selectbox(
         "1. ¿Cuál es tu tipo de piel?",
-        ["Grasa", "Seca", "Mixta", "Normal", "Sensible"]
+        ["Selecciona una opción", "Grasa", "Seca", "Mixta", "Normal", "Sensible"]
     )
 
-    necesidades = st.multiselect(
-        "2. ¿Qué necesidades tiene tu piel?",
+    necesidad = st.selectbox(
+        "2. ¿Qué te gustaría mejorar en tu piel?",
         [
+            "Selecciona una opción",
             "Hidratación",
             "Acné e imperfecciones",
             "Manchas y tono desigual",
@@ -119,243 +96,200 @@ elif opciones == "Cuestionario":
         ]
     )
 
-    categorias = productos["Categoría"].dropna().unique().tolist()
-
-    categoria = st.multiselect(
-        "3. ¿Qué tipo de productos te interesan?",
-        categorias
-    )
-
     sensibilidad = st.selectbox(
-        "4. ¿Cómo describirías la sensibilidad de tu piel?",
-        [
-            "Poco sensible",
-            "Moderadamente sensible",
-            "Muy sensible"
-        ]
+        "3. ¿Cómo describirías la sensibilidad de tu piel?",
+        ["Selecciona una opción", "Poco sensible", "Moderadamente sensible", "Muy sensible"]
     )
 
-    if st.button("Descubrir mis recomendaciones"):
+    categorias = sorted(productos["Categoría"].dropna().astype(str).unique())
 
-        if len(necesidades) == 0:
+    categoria = st.selectbox(
+        "4. ¿Qué tipo de producto estás buscando?",
+        ["Todas las categorías"] + categorias
+    )
 
-            st.warning("Selecciona al menos una necesidad de tu piel.")
+    if st.button("Ver mis recomendaciones"):
+
+        if tipo_piel == "Selecciona una opción" or necesidad == "Selecciona una opción" or sensibilidad == "Selecciona una opción":
+            st.warning("Por favor, completa todas las preguntas.")
 
         else:
 
-            recomendaciones = []
+            resultados = productos.copy()
 
-            palabras = {
-                "Hidratación": [
-                    "hialurónico", "hyaluronic", "ceramida",
-                    "ceramide", "pantenol", "panthenol",
-                    "glicerina", "glycerin"
-                ],
-                "Acné e imperfecciones": [
-                    "salicílico", "salicylic", "bha",
-                    "tea tree", "heartleaf", "centella"
-                ],
-                "Manchas y tono desigual": [
-                    "niacinamida", "niacinamide",
-                    "vitamina c", "vitamin c", "arbutin"
-                ],
-                "Rojeces y sensibilidad": [
-                    "centella", "heartleaf", "pantenol",
-                    "panthenol", "ceramida", "allantoin"
-                ],
-                "Textura y poros": [
-                    "bha", "aha", "salicílico",
-                    "salicylic", "glicólico", "niacinamida"
-                ],
-                "Luminosidad": [
-                    "vitamina c", "niacinamida",
-                    "arbutin", "pdrn"
+            if tipo_piel != "Sensible":
+                resultados = resultados[
+                    resultados["Tipo de piel"].astype(str).str.contains(
+                        tipo_piel,
+                        case=False,
+                        na=False
+                    )
+                    |
+                    resultados["Tipo de piel"].astype(str).str.contains(
+                        "todo tipo",
+                        case=False,
+                        na=False
+                    )
                 ]
+
+            palabras_clave = {
+                "Hidratación": ["hidrat", "ácido hialurónico", "hyaluronic", "ceramida", "glicerina", "pantenol"],
+                "Acné e imperfecciones": ["acné", "tea tree", "salicílico", "niacinamida", "centella", "cica"],
+                "Manchas y tono desigual": ["manchas", "vitamina c", "niacinamida", "arbutin", "brightening"],
+                "Rojeces y sensibilidad": ["centella", "cica", "calmante", "pantenol", "madecassoside"],
+                "Textura y poros": ["poros", "exfoliante", "salicílico", "aha", "bha", "niacinamida"],
+                "Luminosidad": ["vitamina c", "brightening", "niacinamida", "glow", "arbutin"]
             }
 
-            for indice, producto in productos.iterrows():
+            palabras = palabras_clave[necesidad]
 
-                tipo_registrado = str(producto["Tipo de piel"]).lower()
+            resultados["informacion"] = (
+                resultados["Producto"].fillna("").astype(str) + " " +
+                resultados["Ingrediente principal"].fillna("").astype(str) + " " +
+                resultados["Modo de uso"].fillna("").astype(str)
+            ).str.lower()
 
-                coincide_piel = (
-                    "todo tipo" in tipo_registrado
-                    or tipo_piel.lower() in tipo_registrado
-                )
+            coincidencias = resultados["informacion"].apply(
+                lambda texto: any(palabra in texto for palabra in palabras)
+            )
 
-                coincide_categoria = (
-                    len(categoria) == 0
-                    or producto["Categoría"] in categoria
-                )
+            resultados = resultados[coincidencias]
 
-                coincidencias = []
+            if categoria != "Todas las categorías":
+                resultados = resultados[
+                    resultados["Categoría"].astype(str) == categoria
+                ]
 
-                ingrediente = str(
-                    producto["Ingrediente principal"]
-                ).lower()
+            st.session_state["recomendaciones"] = resultados
+            st.session_state["cuestionario_completado"] = True
 
-                for necesidad in necesidades:
+            st.success("¡Listo! Estas son las opciones que encontramos para ti.")
 
-                    for palabra in palabras[necesidad]:
-
-                        if palabra in ingrediente:
-
-                            if necesidad not in coincidencias:
-                                coincidencias.append(necesidad)
-
-                if coincide_piel and coincide_categoria:
-
-                    if len(coincidencias) > 0:
-
-                        recomendaciones.append({
-                            "producto": producto,
-                            "coincidencias": coincidencias
-                        })
-
-            st.subheader("Tus recomendaciones")
-
-            if len(recomendaciones) == 0:
-
-                st.info("""
-                No encontramos coincidencias específicas
-                con tus respuestas. Puedes modificar tus
-                selecciones para explorar otras opciones.
-                """)
+            if resultados.empty:
+                st.info("No encontramos productos que coincidan con todos tus criterios. Puedes explorar nuestro catálogo completo en la sección Productos.")
 
             else:
 
-                st.success(
-                    "Encontramos productos relacionados "
-                    "con tus respuestas."
-                )
+                st.subheader("Tus recomendaciones")
 
-                for resultado in recomendaciones[:10]:
+                for indice, producto in resultados.iterrows():
 
-                    producto = resultado["producto"]
+                    st.markdown("---")
 
                     col1, col2 = st.columns([1, 2])
 
                     with col1:
 
-                        foto = producto[
-                            "URL directa de la foto del producto"
-                        ]
+                        foto = producto.get("URL directa de la foto del producto")
 
                         if pd.notna(foto) and str(foto).startswith("http"):
-                            st.image(foto, use_container_width=True)
+                            st.image(str(foto), use_container_width=True)
+                        else:
+                            st.write("Imagen no disponible")
 
                     with col2:
 
                         st.subheader(producto["Producto"])
-                        st.write("Marca:", producto["Marca"])
-                        st.write("Categoría:", producto["Categoría"])
-                        st.write(
-                            "Ingrediente principal:",
-                            producto["Ingrediente principal"]
-                        )
-                        st.write(
-                            "Tipo de piel:",
-                            producto["Tipo de piel"]
-                        )
-                        st.write("Modo de uso:", producto["Modo de uso"])
-                        st.write(
-                            "Frecuencia:",
-                            producto["Frecuencia sugerida"]
-                        )
-                        st.write(
-                            "Necesidades relacionadas:",
-                            ", ".join(resultado["coincidencias"])
-                        )
+                        st.write("**Marca:**", producto["Marca"])
+                        st.write("**Categoría:**", producto["Categoría"])
+                        st.write("**Tipo de piel:**", producto["Tipo de piel"])
+                        st.write("**Ingrediente principal:**", producto["Ingrediente principal"])
+                        st.write("**Modo de uso:**", producto["Modo de uso"])
+                        st.write("**Formato:**", producto["Formato"])
+                        st.write("**Frecuencia sugerida:**", producto["Frecuencia sugerida"])
 
-                    st.divider()
-
-            st.caption(
-                "Las recomendaciones son orientativas y no "
-                "reemplazan una evaluación dermatológica."
-            )
+            st.caption("Las recomendaciones son orientativas y no reemplazan la evaluación de un dermatólogo.")
 
 elif opciones == "Productos":
 
-    st.title("Explora nuestros productos")
+    st.title("Catálogo de productos")
+    st.write("Explora los productos de skincare coreano disponibles en nuestra base de datos.")
 
-    st.write("""
-    Descubre los productos de skincare coreano
-    registrados en nuestra base de datos.
-    """)
+    marcas = sorted(productos["Marca"].dropna().astype(str).unique())
+    categorias = sorted(productos["Categoría"].dropna().astype(str).unique())
+    tipos_piel = sorted(productos["Tipo de piel"].dropna().astype(str).unique())
 
-    marcas = productos["Marca"].dropna().unique().tolist()
+    col1, col2, col3 = st.columns(3)
 
-    marca = st.selectbox(
-        "Selecciona una marca",
-        ["Todas"] + marcas
-    )
+    with col1:
+        marca_seleccionada = st.selectbox(
+            "Filtrar por marca",
+            ["Todas las marcas"] + marcas
+        )
 
-    categorias = productos["Categoría"].dropna().unique().tolist()
+    with col2:
+        categoria_seleccionada = st.selectbox(
+            "Filtrar por categoría",
+            ["Todas las categorías"] + categorias
+        )
 
-    categoria = st.selectbox(
-        "Selecciona una categoría",
-        ["Todas"] + categorias
-    )
+    with col3:
+        piel_seleccionada = st.selectbox(
+            "Filtrar por tipo de piel",
+            ["Todos los tipos"] + tipos_piel
+        )
 
     catalogo = productos.copy()
 
-    if marca != "Todas":
-        catalogo = catalogo[catalogo["Marca"] == marca]
+    if marca_seleccionada != "Todas las marcas":
+        catalogo = catalogo[
+            catalogo["Marca"].astype(str) == marca_seleccionada
+        ]
 
-    if categoria != "Todas":
-        catalogo = catalogo[catalogo["Categoría"] == categoria]
+    if categoria_seleccionada != "Todas las categorías":
+        catalogo = catalogo[
+            catalogo["Categoría"].astype(str) == categoria_seleccionada
+        ]
+
+    if piel_seleccionada != "Todos los tipos":
+        catalogo = catalogo[
+            catalogo["Tipo de piel"].astype(str).str.contains(
+                piel_seleccionada,
+                case=False,
+                na=False
+            )
+        ]
 
     st.write("Productos encontrados:", len(catalogo))
 
     for indice, producto in catalogo.iterrows():
 
+        st.markdown("---")
+
         col1, col2 = st.columns([1, 2])
 
         with col1:
 
-            foto = producto[
-                "URL directa de la foto del producto"
-            ]
+            foto = producto.get("URL directa de la foto del producto")
 
             if pd.notna(foto) and str(foto).startswith("http"):
-                st.image(foto, use_container_width=True)
+                st.image(str(foto), use_container_width=True)
+            else:
+                st.write("Imagen no disponible")
 
         with col2:
 
             st.subheader(producto["Producto"])
-            st.write("Marca:", producto["Marca"])
-            st.write("Categoría:", producto["Categoría"])
-            st.write(
-                "Ingrediente principal:",
-                producto["Ingrediente principal"]
-            )
-            st.write("Tipo de piel:", producto["Tipo de piel"])
-            st.write("Modo de uso:", producto["Modo de uso"])
-            st.write(
-                "Frecuencia sugerida:",
-                producto["Frecuencia sugerida"]
-            )
+            st.write("**Marca:**", producto["Marca"])
+            st.write("**Categoría:**", producto["Categoría"])
+            st.write("**Tipo de piel:**", producto["Tipo de piel"])
+            st.write("**Ingrediente principal:**", producto["Ingrediente principal"])
+            st.write("**Modo de uso:**", producto["Modo de uso"])
+            st.write("**Formato:**", producto["Formato"])
+            st.write("**Frecuencia sugerida:**", producto["Frecuencia sugerida"])
 
-        st.divider()
+elif opciones == "Tiendas":
 
-else:
+    st.title("Encuentra tu skincare")
+    st.write("Muy pronto podrás descubrir tiendas de skincare coreano en Lima y encontrar dónde comprar tus productos favoritos.")
 
-    st.title("Encuentra tus tiendas")
+    st.info("Nuestro directorio de tiendas se encuentra en preparación.")
 
+    st.markdown("### Próximamente")
     st.write("""
-    Descubre dónde puedes encontrar productos
-    de skincare coreano en Lima.
+    - Tiendas especializadas en skincare coreano.
+    - Ubicación por distritos.
+    - Información de cada establecimiento.
+    - Opciones para encontrar tus productos favoritos.
     """)
-
-    st.info("""
-    Próximamente encontrarás un directorio de tiendas
-    organizado por distritos, con sus direcciones
-    y datos de contacto.
-    """)
-
-st.divider()
-
-st.markdown(
-    "<center>SkinMuse | Discover your skin</center>",
-    unsafe_allow_html=True
-)
 
