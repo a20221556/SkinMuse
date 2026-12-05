@@ -519,11 +519,36 @@ if opciones == "Inicio":
 
     with columna2:
         st.image(
-    "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1200&q=85",
-    use_container_width=True
+            "skinmuse_piel_glass_skin.png",
+            use_container_width=True
+        )
 
-        )
-        )
+        st.markdown("""
+        <div style="
+        background:#F8EDB9;
+        padding:55px 30px;
+        text-align:center;
+        margin-top:15px;
+        ">
+            <div style="
+            font-family:'Playfair Display',Georgia;
+            font-size:34px;
+            color:#49443E;
+            font-style:italic;
+            ">
+            Your skin,<br>your own muse.
+            </div>
+            <div style="
+            font-family:'DM Sans',sans-serif;
+            font-size:11px;
+            letter-spacing:2px;
+            color:#77716A;
+            margin-top:18px;
+            ">
+            SKINCARE MADE PERSONAL
+            </div>
+        </div>
+        """, unsafe_allow_html=True)
 
         st.markdown("""
         <div style="
