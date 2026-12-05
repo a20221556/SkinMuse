@@ -773,7 +773,7 @@ elif opciones == "Tiendas":
     st.markdown("---")
     
     #Se incorpora el mapa interactivo de SkinMuse
-    with open("Mapa_SkinMuse.html", "r", encoding="utf-8") as archivo:
+    with open("Mapa_SkinMuse (1).html", "r", encoding="utf-8") as archivo:
         mapa_html = archivo.read()
 
     #Se muestra el mapa dentro de la aplicacion
