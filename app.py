@@ -521,7 +521,8 @@ if opciones == "Inicio":
         st.image(
     "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1200&q=85",
     use_container_width=True
-)
+
+        )
         )
 
         st.markdown("""
