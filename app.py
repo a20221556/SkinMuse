@@ -1,9 +1,8 @@
-
 import streamlit as st
 import pandas as pd
 import unicodedata
 from streamlit_option_menu import option_menu
-
+import streamlit.components.v1 as components
 st.set_page_config(
     page_title="SkinMuse",
     page_icon="✳",
@@ -772,6 +771,12 @@ elif opciones == "Tiendas":
     """, unsafe_allow_html=True)
 
     st.markdown("---")
+    
+    #Se incorpora el mapa interactivo de SkinMuse
+    with open("Mapa_SkinMuse.html", "r", encoding="utf-8") as archivo:
+        mapa_html = archivo.read()
 
-    # Aquí se incorporará el mapa cuando esté disponible.
+    #Se muestra el mapa dentro de la aplicacion
+    components.html(mapa_html, height=750, scrolling=True)
+
 
