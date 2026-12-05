@@ -518,11 +518,10 @@ if opciones == "Inicio":
         """)
 
     with columna2:
-
         st.image(
-            "https://images.pexels.com/photos/6543552/pexels-photo-6543552.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop",
-            width=500
-        )
+        "foto_inicio_skinmuse.png",
+        use_container_width=True
+    )
 
         st.markdown("""
         <div style="
