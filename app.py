@@ -125,8 +125,12 @@ p, label, li, .stMarkdown {
 
 .skin-info-panel {
     background-color: #F0F5F6;
-    padding: 14px;
+    padding: 18px;
     margin-top: 15px;
+    margin-right: 15px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+    border-radius: 3px;
 }
 
 .skin-note {
