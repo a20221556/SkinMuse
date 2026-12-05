@@ -520,36 +520,9 @@ if opciones == "Inicio":
     with columna2:
 
         st.image(
-            "https://images.unsplash.com/photo-1778517436057-4ed5f9fe95bd?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
+            "https://images.pexels.com/photos/6543552/pexels-photo-6543552.jpeg?auto=compress&cs=tinysrgb&w=1260",
             use_container_width=True
         )
-
-        st.markdown("""
-        <div style="
-        background:#F8EDB9;
-        padding:55px 30px;
-        text-align:center;
-        margin-top:15px;
-        ">
-            <div style="
-            font-family:'Playfair Display',Georgia;
-            font-size:34px;
-            color:#49443E;
-            font-style:italic;
-            ">
-            Your skin,<br>your own muse.
-            </div>
-            <div style="
-            font-family:'DM Sans',sans-serif;
-            font-size:11px;
-            letter-spacing:2px;
-            color:#77716A;
-            margin-top:18px;
-            ">
-            SKINCARE MADE PERSONAL
-            </div>
-        </div>
-        """, unsafe_allow_html=True)
 
         st.markdown("""
         <div style="
@@ -591,7 +564,6 @@ if opciones == "Inicio":
     Responde nuestro cuestionario y descubre alternativas de
     skincare coreano seleccionadas según tus respuestas.
     """)
-
 
 # PÁGINA DEL CUESTIONARIO
 
