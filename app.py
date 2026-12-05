@@ -518,8 +518,9 @@ if opciones == "Inicio":
         """)
 
     with columna2:
+
         st.image(
-            "skinmuse_piel_glass_skin.png",
+            "https://images.unsplash.com/photo-1778517436057-4ed5f9fe95bd?auto=format&fit=crop&fm=jpg&ixid=NHwxMjA3fDA%3D&ixlib=rb-4.1.0&q=60&w=3000",
             use_container_width=True
         )
 
