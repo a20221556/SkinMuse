@@ -520,8 +520,8 @@ if opciones == "Inicio":
     with columna2:
 
         st.image(
-            "https://images.pexels.com/photos/6543552/pexels-photo-6543552.jpeg?auto=compress&cs=tinysrgb&w=1260",
-            use_container_width=True
+            "https://images.pexels.com/photos/6543552/pexels-photo-6543552.jpeg?auto=compress&cs=tinysrgb&w=900&h=600&fit=crop",
+            width=500
         )
 
         st.markdown("""
