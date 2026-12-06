@@ -184,11 +184,15 @@ hr {
 }
 
 [data-testid="stAlert"] {
-    background-color: #FFFFFF;
-    border: 1px solid #EAE8E2;
+    background-color: #FFF9E8 !important;
+    border: 1px solid #EAE2C8;
     border-radius: 4px;
+    color: #000000 !important;
 }
 
+[data-testid="stAlert"] * {
+    color: #000000 !important;
+}
 .stCaption {
     color: #77716A !important;
 }
