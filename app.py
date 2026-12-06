@@ -94,7 +94,7 @@ p, label, li, .stMarkdown {
 .skin-intro {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 21px;
-    color: #77716A;
+    color: #000000;
     font-style: italic;
     line-height: 1.6;
 }
@@ -163,7 +163,7 @@ p, label, li, .stMarkdown {
 }
 
 [data-testid="stSelectbox"] label {
-    color: #49443E !important;
+    color: #000000 !important;
     font-weight: 600;
 }
 
@@ -171,7 +171,7 @@ p, label, li, .stMarkdown {
     background-color: #FFFFFF;
     border: 1px solid #EAE8E2;
     border-radius: 4px;
-    color: #49443E !important;
+    color: #000000 !important;
 }
 
 [data-testid="stImage"] img {
